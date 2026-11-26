@@ -15,29 +15,31 @@ Nobody pushes straight to `main` or `dev`. GitHub blocks it.
 
 ## The picture
 
+(In the picture the branch names are simplified. Real feature branches start with the issue number, e.g. `35-dhl-health`, and hotfix branches are named like `hotfix/0.1.1`.)
+
 ```mermaid
 gitGraph
   commit id: "start"
   branch dev
   checkout dev
   commit id: "dev setup"
-  branch 35-dhl-health
-  checkout 35-dhl-health
-  commit id: "DHL /health"
+  branch feature_dhl
+  checkout feature_dhl
+  commit id: "DHL health endpoint"
   checkout dev
-  branch 34-webshop-health
-  checkout 34-webshop-health
-  commit id: "Webshop /health"
+  branch feature_webshop
+  checkout feature_webshop
+  commit id: "Webshop health endpoint"
   checkout dev
-  merge 35-dhl-health
-  merge 34-webshop-health
+  merge feature_dhl
+  merge feature_webshop
   checkout main
   merge dev tag: "v0.1.0"
-  branch hotfix/0.1.1
-  checkout hotfix/0.1.1
+  branch hotfix
+  checkout hotfix
   commit id: "fix bug"
   checkout main
-  merge hotfix/0.1.1 tag: "v0.1.1"
+  merge hotfix tag: "v0.1.1"
   checkout dev
   merge main
 ```
